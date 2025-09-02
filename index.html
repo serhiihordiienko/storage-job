@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Storage Job</title>
+  <style>
+    /* Reset some default styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100vh;
+      width: 100vw;
+      background-image: url('https://jobs.alexanderjamesrecruiting.co.uk/static/industries/Racking.jpg'); /* Updated background URL */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      aspect-ratio: 9/16; /* Set aspect ratio to 9:16 */
+    }
+
+    header {
+      background-color: rgba(0, 0, 0, 0.5); /* Dark background for the header */
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      border-bottom: 5px solid #ffcc00;
+      font-family: 'Arial', sans-serif;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 2.5rem;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Adds a subtle shadow to make it pop */
+    }
+
+    main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-grow: 1;
+      padding: 20px;
+    }
+
+    .form-container {
+      background-color: rgba(255, 255, 255, 0.8);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 450px;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #444;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #444;
+    }
+
+    input,
+    select {
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #ffcc00;
+    }
+
+    button {
+      background-color: #ffcc00;
+      color: white;
+      padding: 12px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    button:hover {
+      background-color: #ff9900;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* Success icon animation */
+    .success-icon {
+      display: none;
+      font-size: 3rem;
+      color: white;
+      text-align: center;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+      border-radius: 50%; /* Circle shape */
+      background-color: green; /* Green background for the circle */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      animation: showSuccess 2s ease forwards;
+    }
+
+    /* Keyframes for showing the success icon */
+    @keyframes showSuccess {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+      }
+      50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    /* Responsive Design */
+    @media screen and (max-width: 768px) {
+      body {
+        background-size: cover;
+      }
+      .form-container {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Storage Job</h1> <!-- Header with title -->
+  </header>
+  
+  <main>
+    <section class="form-container">
+      <h2>Storage Job</h2>
+      <form id="jobForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required placeholder="Enter your name">
+        
+        <label for="workHours">Preferred Work Shift:</label>
+        <select id="workHours" name="workHours" required>
+          <option value="">Select Shift</option>
+          <option value="morning">Morning Shift</option>
+          <option value="afternoon">Afternoon Shift</option>
+          <option value="night">Night Shift</option>
+        </select>
+
+        <label for="warehouse">Preferred Warehouse:</label>
+        <select id="warehouse" name="warehouse" required>
+          <option value="">Select Warehouse</option>
+          <option value="toys">Warehouse with Toys</option>
+          <option value="tech">Warehouse with Technology</option>
+          <option value="clothes">Warehouse with Clothes</option>
+        </select>
+        
+        <button type="submit" id="submitBtn">Get insights</button>
+      </form>
+      <div id="successIcon" class="success-icon">✔</div> <!-- Success checkmark -->
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("submitBtn").addEventListener("click", function(event) {
+      event.preventDefault(); // Prevent default form submission
+
+      // Show success icon immediately after button click
+      const successIcon = document.getElementById("successIcon");
+      successIcon.style.display = "flex"; // Change to flex for centering the content
+      
+      // Trigger the animation for the success icon
+      successIcon.classList.add('show');
+
+      // Hide the success icon after 2 seconds
+      setTimeout(function() {
+        successIcon.style.display = "none";
+      }, 2000);
+    });
+
+    // Add smooth button click animation
+    document.getElementById("submitBtn").addEventListener("click", function(event) {
+      event.preventDefault(); // Prevent default form submission for demo
+      const submitButton = event.target;
+      submitButton.style.transform = "scale(0.98)";
+      setTimeout(() => submitButton.style.transform = "scale(1)", 300); // Reset button scale
+    });
+  </script>
+</body>
+</html>
